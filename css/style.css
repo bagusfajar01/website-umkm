@@ -648,3 +648,25 @@ audio {
 .form-feedback.success {
   color: #166534;
 }
+
+/* Newsletter */
+.newsletter {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border-radius: 12px;
+}
+
+.newsletter h2 {
+  margin-top: 0;
+}
+
+.newsletter form {
+  display: grid;
+  gap: 1rem;
+}
+
+#newsletter-status {
+  margin: 0;
+  font-weight: 700;
+}

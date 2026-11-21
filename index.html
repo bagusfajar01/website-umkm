@@ -6,6 +6,7 @@
     <title>Kopi Nusa - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/app.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
   </head>
 
   <body>
@@ -126,6 +127,37 @@
     </a>
   </p>
       </section>
+      <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">Newsletter Kopi Nusa</h2>
+    <p>Dapatkan informasi produk dan promo terbaru Kopi Nusa.</p>
+
+    <form id="form-newsletter">
+      <div class="field">
+        <label for="kategori-newsletter">Informasi yang diminati</label>
+        <select id="kategori-newsletter" name="kategori" required>
+          <option value="">Pilih informasi</option>
+          <option value="produk">Informasi produk</option>
+          <option value="promo">Promo terbaru</option>
+          <option value="tips">Tips seputar kopi</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>
+          <input
+            type="checkbox"
+            id="setuju-newsletter"
+            name="setuju"
+            required
+          />
+          Saya setuju menerima informasi newsletter.
+        </label>
+      </div>
+
+      <button type="submit">Simpan Preferensi Newsletter</button>
+      <p id="newsletter-status" aria-live="polite"></p>
+    </form>
+  </section>
     </main>
 
     <footer class="site-footer">
