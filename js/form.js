@@ -43,6 +43,18 @@ function validasiField(field) {
   return pesan === "";
 }
 
+// Validasi otomatis ketika pengguna meninggalkan field
+fields.forEach((field) => {
+  field.addEventListener("blur", () => {
+    const valid = validasiField(field);
+
+    if (!valid) {
+      formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
+      formFeedback.classList.remove("success");
+    }
+  });
+});
+
 function tampilkanPreview() {
   const data = new FormData(form);
 
@@ -60,22 +72,42 @@ function tampilkanPreview() {
   formFeedback.classList.add("success");
 }
 
+// Validasi kelompok pilihan topik
+function validasiTopik() {
+  const topikValid = Array.from(topikInputs).some((input) => input.checked);
+  const topikError = document.querySelector("#topik-error");
+
+  if (topikError) {
+    topikError.textContent = topikValid
+      ? ""
+      : "Silakan pilih salah satu topik.";
+  }
+
+  topikInputs.forEach((input) => {
+    input.setAttribute("aria-invalid", topikValid ? "false" : "true");
+  });
+
+  return topikValid;
+}
+
+// Validasi ketika pengguna meninggalkan kelompok topik
+topikInputs.forEach((input) => {
+  input.addEventListener("change", validasiTopik);
+
+  input.addEventListener("blur", (event) => {
+    if (!Array.from(topikInputs).includes(event.relatedTarget)) {
+      validasiTopik();
+    }
+  });
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const hasilValidasi = fields.map((field) => validasiField(field));
   const semuaValid = hasilValidasi.every(Boolean);
 
-  const topikValid = Array.from(topikInputs).some((input) => input.checked);
-  const topikError = document.querySelector("#topik-error");
-
-  if (topikError) {
-    topikError.textContent = topikValid ? "" : "Silakan pilih salah satu topik.";
-  }
-
-  topikInputs.forEach((input) => {
-    input.setAttribute("aria-invalid", topikValid ? "false" : "true");
-  });
+  const topikValid = validasiTopik();
 
   if (!semuaValid || !topikValid || !form.checkValidity()) {
     formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
