@@ -90,7 +90,7 @@ li {
 }
 
 .button,
-button {
+button:not(.btn):not(.accordion-button):not(.nav-toggle):not(.filter-button) {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
   color: var(--color-surface);
@@ -104,7 +104,7 @@ button {
 }
 
 .button:hover,
-button:hover {
+button:not(.btn):not(.accordion-button):not(.nav-toggle):not(.filter-button):hover {
   color: var(--color-surface);
   background: var(--color-primary-strong);
 }
@@ -221,14 +221,18 @@ a:hover {
 
 .product-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: calc(var(--space-card) + 1.5rem) var(--space-card) var(--space-card);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   white-space: normal;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
 }
 
 .product-badge {
@@ -550,11 +554,7 @@ audio {
   }
 }
 
-.js-product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--space-4);
-}
+
 
 .js-product-card {
   padding: var(--space-4);

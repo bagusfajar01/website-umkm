@@ -47,36 +47,50 @@ function getStockStatus(stock) {
 }
 
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("product-card");
+  const column = document.createElement("article");
+  column.classList.add("col-md-6", "col-lg-4");
+
+  const card = document.createElement("div");
+  card.classList.add("card", "product-card", "h-100", "shadow-sm");
+
+  const cardBody = document.createElement("div");
+  cardBody.classList.add("card-body", "d-flex", "flex-column", "gap-2");
 
   const title = document.createElement("h3");
+  title.classList.add("h5", "card-title");
   title.textContent = product.name;
 
-  const category = document.createElement("p");
-  category.classList.add("category-note");
+  const category = document.createElement("span");
+  category.classList.add("badge", "text-bg-secondary", "align-self-start");
   category.textContent = product.category;
 
   const description = document.createElement("p");
+  description.classList.add("card-text");
   description.textContent = product.description;
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.classList.add("price", "mb-2");
   price.textContent = formatRupiah(product.price);
 
   const stock = document.createElement("span");
   const status = getStockStatus(product.stock);
-  stock.classList.add("stock-badge");
+  stock.classList.add("badge", "align-self-start");
 
-  if (status.className) {
-    stock.classList.add(status.className);
+  if (product.stock <= 0) {
+    stock.classList.add("text-bg-danger");
+  } else if (product.stock <= 5) {
+    stock.classList.add("text-bg-warning");
+  } else {
+    stock.classList.add("text-bg-success");
   }
 
   stock.textContent = status.label;
 
-  card.append(title, category, description, price, stock);
+  cardBody.append(title, category, description, price, stock);
+  card.append(cardBody);
+  column.append(card);
 
-  return card;
+  return column;
 }
 
 function createEmptyState() {
