@@ -129,6 +129,18 @@ function applyFilter(category) {
   renderProducts(filtered);
 }
 
+function renderFeaturedProduct(items) {
+  if (!produkUnggulan) return;
+
+  const featured = items.find((product) => product.featured);
+
+  if (featured) {
+    produkUnggulan.textContent = `Produk unggulan: ${featured.name} (${formatRupiah(featured.price)})`;
+  } else {
+    produkUnggulan.textContent = "Belum ada produk unggulan.";
+  }
+}
+
 async function loadProducts() {
   try {
     setStatus("loading", "Memuat data produk...");
@@ -141,6 +153,7 @@ async function loadProducts() {
 
     products = await response.json();
     renderProducts(products);
+    renderFeaturedProduct(products);
     setStatus("success", `${products.length} produk berhasil dimuat.`);
   } catch (error) {
     setStatus("error", `Gagal memuat produk: ${error.message}`);
