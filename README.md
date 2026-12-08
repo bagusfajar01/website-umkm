@@ -43,7 +43,7 @@ Website statis untuk memperkenalkan profil, katalog produk, galeri, dan informas
 
 ## Live URL
 
-Akan diisi setelah verifikasi deployment GitHub Pages selesai.
+https://bagusfajar01.github.io/website-umkm/
 
 
 ## Catatan Quality Assurance
@@ -53,4 +53,4 @@ Akan diisi setelah verifikasi deployment GitHub Pages selesai.
 - **Application (`localStorage`):** Menyimpan preferensi non-sensitif (`kopi-nusa-preferensi-kontak`) dan tombol hapus preferensi berfungsi.
 - **HTML & CSS Validator:** 0 error pada kelima halaman HTML dan `css/style.css`.
 - **Keyboard & Responsive:** Navigasi keyboard berfungsi dengan indikator fokus terlihat; tampilan responsif di mobile, tablet, dan desktop.
-- **Lighthouse:** Akan diperbarui setelah audit Lighthouse dijalankan.
+- **Lighthouse:** Performance 99, Accessibility 100, Best Practices 96, SEO 100 (naik dari 91 setelah menambahkan `<meta name="description">` pada lima halaman HTML). Isu yang belum diperbaiki: `favicon.ico` 404 pada Best Practices karena file ikon brand belum disiapkan dan tidak mengganggu fungsi utama website.
